@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>【特典】暦カレンダー＆暦の見かた（2026年12月〜2027年12月）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#fdf6ec; --card:#fffdf9; --fg:#3a3530; --muted:#7c726a; --line:#eadfce;
+  --coral:#e8735a; --blue:#4a7fb8; --purple:#8a6fc0; --green:#5f9f74;
+  --sun:#e0584a; --sat:#3f7cc4; --gold:#e3a33b;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+body{margin:0; background:var(--bg); color:var(--fg);
+  font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif;
+  font-size:16px; line-height:1.8;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px)}
+.wrap{max-width:980px; margin:0 auto; padding:20px max(16px,env(safe-area-inset-left,0px)) 56px max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:clamp(22px,5.2vw,32px); line-height:1.4; margin:8px 0 4px; color:var(--coral); text-wrap:balance}
+h2{font-size:20px; margin:0 0 10px; color:var(--blue)}
+h3{font-size:17px; margin:0 0 4px}
+p{margin:0 0 8px}
+.small{font-size:13px; color:var(--muted)}
+.eyebrow{display:inline-block; font-size:13px; font-weight:700; color:#fff; background:var(--coral); border-radius:999px; padding:2px 12px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px 18px; margin:16px 0}
+.motto{border-left:4px solid var(--coral); padding:10px 14px; background:#fff4ee; border-radius:0 12px 12px 0}
+/* 上のメニュー */
+nav.top{position:sticky; top:0; z-index:5; background:rgba(253,246,236,.95); backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px); border-bottom:1px solid var(--line); padding-top:env(safe-area-inset-top,0px)}
+nav.top .in{max-width:980px; margin:0 auto; display:flex; gap:6px; overflow-x:auto; padding:8px 12px; scrollbar-width:none}
+nav.top a{flex:none; text-decoration:none; color:var(--fg); font-size:14px; font-weight:500; padding:6px 12px; border-radius:999px; border:1px solid var(--line); background:#fff}
+nav.top a:hover{border-color:var(--coral)}
+/* 月を選ぶ */
+.monthbar{display:flex; align-items:center; gap:8px; margin:6px 0 10px}
+.monthbar button{font:inherit; font-size:15px; border:1px solid var(--line); background:#fff; border-radius:12px; padding:8px 12px; cursor:pointer; color:var(--fg); min-width:44px; min-height:44px}
+.monthbar button:disabled{opacity:.35; cursor:default}
+.chips{display:flex; gap:6px; overflow-x:auto; padding:4px 2px 8px; scroll-snap-type:x proximity}
+.chips button{flex:none; scroll-snap-align:center; font:inherit; font-size:14px; border:1px solid var(--line); background:#fff; border-radius:999px; padding:6px 12px; cursor:pointer; color:var(--fg)}
+.chips button[aria-pressed=true]{background:var(--coral); border-color:var(--coral); color:#fff; font-weight:700}
+.mhead{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 16px; margin:4px 0 10px}
+.mhead .big{font-size:40px; font-weight:700; color:var(--coral); line-height:1}
+.mhead .big small{font-size:18px; margin-left:2px}
+.mhead .yr{font-size:14px; color:var(--muted)}
+.mhead .intro{flex:1 1 280px; font-weight:500}
+/* タグの色 */
+.tg{display:inline-block; font-size:11px; line-height:1.5; font-weight:700; color:#fff; border-radius:6px; padding:0 5px; margin:1px 2px 1px 0; white-space:nowrap}
+.t-天赦{background:var(--gold)} .t-万倍{background:#e2604b} .t-天恩{background:#e488a6} .t-寅{background:#d4a23a}
+.t-巳{background:#3a9c9c} .t-己巳{background:#24706f} .t-甲子{background:#8a6fc0} .t-不成就{background:#9a9a9a}
+.t-新月{background:#4b4f6e} .t-満月{background:#e9b93c; color:#4a3a10}
+.rk{font-size:11px; color:var(--muted)} .rk.taian{color:var(--sun); font-weight:700}
+.sk{font-size:11px; color:var(--blue); font-weight:500} .hol{font-size:11px; color:var(--sun); font-weight:500}
+/* パソコン:7列の表 */
+.grid{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px}
+.grid .wd{text-align:center; font-size:13px; font-weight:700; border-radius:8px; padding:2px 0; background:#f1e8d8}
+.grid .wd.sun{background:#f8d9d3; color:var(--sun)} .grid .wd.sat{background:#d9e6f5; color:var(--sat)}
+.cell{background:#fff; border:1px solid var(--line); border-radius:10px; min-height:96px; padding:4px 6px; display:flex; flex-direction:column; gap:2px}
+.cell.empty{background:transparent; border:none}
+.cell .top{display:flex; justify-content:space-between; align-items:baseline}
+.cell .dn{font-size:18px; font-weight:700}
+.cell.sun .dn,.cell.hol .dn{color:var(--sun)} .cell.sat .dn{color:var(--sat)}
+.cell.tensha{border:2px solid var(--gold); background:#fff8e6}
+.cell.today{box-shadow:0 0 0 3px rgba(232,115,90,.45)}
+.cell .bottom{margin-top:auto}
+/* スマホ:1日1行 */
+.list{display:none; flex-direction:column; gap:6px}
+.row{display:flex; gap:10px; align-items:center; background:#fff; border:1px solid var(--line); border-radius:12px; padding:5px 10px}
+.row .date{flex:none; width:46px; text-align:center; line-height:1.15}
+.row .date b{display:block; font-size:20px}
+.row .date span{font-size:12px; color:var(--muted)}
+.row.sun .date b,.row.hol .date b{color:var(--sun)} .row.sat .date b{color:var(--sat)}
+.row.tensha{border:2px solid var(--gold); background:#fff8e6}
+.row.today{box-shadow:0 0 0 3px rgba(232,115,90,.45)}
+.row .body{flex:1; min-width:0}
+.row .body .tg{font-size:12px}
+.row .name{font-size:13px; margin-right:6px}
+.onlyplain{display:none}
+@media (max-width:700px){ .grid{display:none} .list{display:flex} .tg{font-size:12px} }
+.legend{display:flex; flex-wrap:wrap; gap:6px 12px; font-size:12px; color:var(--muted); margin:10px 0 4px}
+.two{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+@media (max-width:700px){ .two{grid-template-columns:1fr} }
+.memo ul{margin:0; padding-left:1.1em} .memo li{margin:2px 0}
+textarea{width:100%; min-height:96px; font:inherit; font-size:16px; border:1px dashed #d6c7b0; border-radius:10px; padding:10px; background:#fffdf8; color:var(--fg)}
+.kw{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:12px}
+.kw .card{margin:0}
+.one{font-size:14px; background:#fff4ee; border-radius:10px; padding:6px 10px; margin-top:6px}
+.one b{color:var(--coral)}
+table{border-collapse:collapse; width:100%; font-size:15px}
+td,th{border-bottom:1px solid var(--line); padding:8px 6px; text-align:left; vertical-align:top}
+.steps{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; counter-reset:s}
+.steps div{background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 12px; font-size:15px}
+.steps div::before{counter-increment:s; content:counter(s); display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; border-radius:50%; background:var(--coral); color:#fff; font-weight:700; margin-right:6px; font-size:13px}
+.note{font-size:13px; color:var(--muted); border-top:1px solid var(--line); padding-top:12px; margin-top:24px}
+:focus-visible{outline:3px solid var(--coral); outline-offset:2px}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="ページの中の移動"><div class="in">
+  <a href="#calendar">カレンダー</a>
+  <a href="#mikata">暦の見かた</a>
+  <a href="#saikyou">最強の日</a>
+  <a href="#kotsu">つきあうコツ</a>
+  <a href="#furikaeri">1年のふりかえり</a>
+</div></nav>
+
+<div class="wrap">
+<header>
+  <span class="eyebrow">特典</span>
+  <h1>暦カレンダー ＆ 暦の見かた</h1>
+  <p class="small">2026年12月〜2027年12月（13か月）</p>
+  <p><b>吉日は「がんばる日」じゃなくて、自分をいたわる合図。</b><br>
+  今日は、どんな日？<br>暦を見ると、ひと息つくきっかけが見つかります。</p>
+</header>
+
+<section class="card">
+  <h2>はじめに　暦って何？</h2>
+  <p>暦（こよみ）は、昔の人が月や太陽の動きをもとに作った「日にちの地図」です。</p>
+  <p>「大安」「一粒万倍日」などの吉日や、気をつけたい日（暦注）は、昔からの言い伝えで、科学的な根拠があるものではありません。</p>
+  <p>このカレンダーでは、暦を「当てるもの」ではなく、自分をいたわる合図として使います。</p>
+  <p>吉日には、小さな「ありがとう」を1つ。<br>気をつけたい日には、予定を1つ減らす。<br>それくらいで、ちょうどいいのです。</p>
+  <h3 style="margin-top:12px">使い方</h3>
+  <div class="steps">
+    <div>「暦の見かた」で意味を知る</div>
+    <div>月のカレンダーで、今月の吉日を見る</div>
+    <div>「暦メモ」から、気になる日を1つ選ぶ</div>
+    <div>その日に、ありがとうを1つ</div>
+  </div>
+  <div class="motto" style="margin-top:14px">
+    <b>このカレンダーの合言葉</b><br>
+    頭が重い日に「今日は一粒万倍日だから」とがんばると、かえって疲れてしまう。<br>
+    だから、吉日の過ごし方はひとつだけ。<br>ありがとうを1つ書く。<br>
+    暦は、自分を急かすものではなく、自分をいたわる合図でいい。
+  </div>
+</section>
+
+<section id="calendar">
+  <h2 style="margin-top:24px">カレンダー</h2>
+  <div class="monthbar">
+    <button type="button" id="prev" aria-label="前の月">◀</button>
+    <div class="chips" id="chips" role="group" aria-label="月を選ぶ"></div>
+    <button type="button" id="next" aria-label="次の月">▶</button>
+  </div>
+  <div class="card" id="month" style="margin-top:0"></div>
+</section>
+
+<section id="mikata">
+  <h2 style="margin-top:24px">暦の見かた①　吉日と、気をつけたい日</h2>
+  <div class="kw" id="kw1"></div>
+  <p class="small" style="margin-top:10px">吉日が重なる日は「最強開運日」と呼ばれることもあります。<br>でも、すごい日だからと無理をする必要はありません。<br>いつもより少しだけ、自分にやさしくする日にしてください。</p>
+
+  <h2 style="margin-top:24px">暦の見かた②　六曜（ろくよう）</h2>
+  <div class="card">
+    <table>
+      <tr><th>大安（たいあん）</th><td>一日中よいとされる日。</td></tr>
+      <tr><th>友引（ともびき）</th><td>朝夕はよく、昼は控えめに。<br>友を引く日。</td></tr>
+      <tr><th>先勝（せんしょう）</th><td>午前中がよいとされる日。<br>急ぐことは朝のうちに。</td></tr>
+      <tr><th>先負（せんぶ）</th><td>午後がよいとされる日。<br>午前はゆっくりと。</td></tr>
+      <tr><th>赤口（しゃっこう）</th><td>お昼の前後だけよいとされる日。</td></tr>
+      <tr><th>仏滅（ぶつめつ）</th><td>何ごとも控えめに、と言われる日。</td></tr>
+    </table>
+    <p class="small" style="margin-top:8px">六曜は、結婚式やお葬式の日取りでよく使われます。<br>毎日の生活では、気にしすぎなくて大丈夫です。</p>
+  </div>
+
+  <h2 style="margin-top:24px">暦の見かた③　季節と、月の満ち欠け</h2>
+  <div class="kw" id="kw3"></div>
+  <div class="card">
+    <h3>カレンダーの記号</h3>
+    <div class="legend" style="color:var(--fg)">
+      <span><span class="tg t-新月">新月</span> 新月</span>
+      <span><span class="tg t-満月">満月</span> 満月</span>
+      <span><span class="sk">立春 など</span> ＝ 二十四節気</span>
+      <span><span class="sk">土用入り</span> ＝ 雑節</span>
+      <span><span class="hol">赤い日付</span> ＝ 日曜・祝日</span>
+      <span>金色のわく ＝ 天赦日</span>
+    </div>
+    <p class="small">お月さまの日は、天気や気圧が変わるときと同じように、「体の声を聞く日」と覚えておくと使いやすいです。</p>
+  </div>
+</section>
+
+<section id="saikyou">
+  <h2 style="margin-top:24px">「最強の日」早見表（吉日が重なる日）</h2>
+  <div class="card">
+    <table id="best"></table>
+    <p class="small" style="margin-top:8px">日付を押すと、その月のカレンダーに移ります。</p>
+  </div>
+</section>
+
+<section id="kotsu">
+  <h2 style="margin-top:24px">暦と、なかよくつきあうコツ</h2>
+  <div class="kw">
+    <div class="card"><h3>吉日に、がんばらない</h3><p>吉日は「何かしなきゃ」の日ではありません。<br>ありがとうを1つ書けたら、それで十分です。</p></div>
+    <div class="card"><h3>気をつけたい日を、こわがらない</h3><p>不成就日や仏滅は、休むための合図。<br>予定を減らしても、だれも困りません。</p></div>
+    <div class="card"><h3>体の声を、暦より先に聞く</h3><p>どんなに良い日でも、頭が重い日、つらい日は休む。<br>暦は、あなたの体より大事なものではありません。</p></div>
+    <div class="card"><h3>続かなくて、あたりまえ</h3><p>忘れた月があっても大丈夫。<br>次の甲子の日や新月から、またいつでも始められます。</p></div>
+  </div>
+</section>
+
+<section id="furikaeri">
+  <h2 style="margin-top:24px">1年の「ありがとう」ふりかえり</h2>
+  <div class="card">
+    <p>各月の「今月のありがとう」が、ここに集まります。</p>
+    <div id="allthanks"></div>
+    <p class="small" style="margin-top:8px">1年の終わりに、読み返してみてください。<br>小さなありがとうが、13か月ぶん集まっているはずです。<br>それが、あなたの1年のいちばんの吉日です。</p>
+  </div>
+</section>
+
+<div class="note">
+  <p>※ このカレンダーは、病気の診断や治療のためのものではありません。<br>いつもと違う強い頭痛やしびれ、ろれつが回らない、意識がぼんやりするなどの時は、迷わず病院や119に頼ってください。</p>
+  <p>※ 暦注（吉日・凶日）は昔からの言い伝えで、効果を約束するものではありません。<br>体調がすぐれないときは、無理をせず医療機関に相談してください。</p>
+  <p>※ 暦は日本時間で計算しています。<br>暦注の決め方は、暦の本やサイトによって少しちがうことがあります。</p>
+  <p>※ 「ありがとう」の欄に書いた事は、このスマホ・パソコンのブラウザの中だけに残ります。<br>他の人には見えません。<br>ブラウザの設定によっては、消える事があります。</p>
+</div>
+</div>
+
+<script>
+const MONTHS = [{"y":2026,"m":12,"intro":"1年おつかれさま。いちばんの吉日・天赦日で締めくくる月。","memo":["12/7（月）大雪。","12/9（水）新月。やめたいことを1つ書く。","12/16（水）天赦日（一粒万倍日・甲子の日・天恩日と重なる）。自分をゆるす日に。","12/22（火）冬至。","12/24（木）満月。がんばった自分にありがとう。","万倍｜一粒万倍日は 1・2・15・16・27・28日。ありがとうを1つ書く日に。","休む日｜不成就日は 6・13・21・29日。予定を1つ減らしてOK。"],"point":"忙しい月こそ、予定を1つ減らす勇気を。","days":[{"d":1,"t":["万倍","天恩","友引"]},{"d":2,"t":["万倍","天恩","先負"]},{"d":3,"t":["天恩","仏滅"]},{"d":4,"t":["天恩","大安"]},{"d":5,"t":["天恩","赤口"]},{"d":6,"t":["寅","不成就","先勝"]},{"d":7,"t":["友引","大雪"]},{"d":8,"t":["先負"]},{"d":9,"t":["巳","大安","新月"]},{"d":10,"t":["赤口"]},{"d":11,"t":["先勝"]},{"d":12,"t":["友引"]},{"d":13,"t":["不成就","先負"]},{"d":14,"t":["仏滅"]},{"d":15,"t":["万倍","大安"]},{"d":16,"t":["天赦","万倍","甲子","天恩","赤口"]},{"d":17,"t":["天恩","先勝"]},{"d":18,"t":["寅","天恩","友引"]},{"d":19,"t":["天恩","先負"]},{"d":20,"t":["天恩","仏滅"]},{"d":21,"t":["己巳","不成就","大安"]},{"d":22,"t":["赤口","冬至"]},{"d":23,"t":["先勝"]},{"d":24,"t":["友引","満月"]},{"d":25,"t":["先負"]},{"d":26,"t":["仏滅"]},{"d":27,"t":["万倍","大安"]},{"d":28,"t":["万倍","赤口"]},{"d":29,"t":["不成就","先勝"]},{"d":30,"t":["寅","友引"]},{"d":31,"t":["天恩","先負"]}]},{"y":2027,"m":1,"intro":"今年の目標は、「ありがとうを1つ」で十分。","memo":["1/5（火）小寒。","1/8（金）新月。やめたいことを1つ書く。","1/17（日）冬の土用入り。約18日間、予定は少し軽めに。","1/20（水）大寒。","1/22（金）満月。がんばった自分にありがとう。","万倍｜一粒万倍日は 9・12・21・24日。ありがとうを1つ書く日に。","休む日｜不成就日は 6・13・21・29日。予定を1つ減らしてOK。"],"point":"寒さと乾燥の季節。朝はゆっくり体を起こして、水を一杯。","days":[{"d":1,"t":["元日","天恩","仏滅"]},{"d":2,"t":["巳","天恩","大安"]},{"d":3,"t":["天恩","赤口"]},{"d":4,"t":["天恩","先勝"]},{"d":5,"t":["友引","小寒"]},{"d":6,"t":["不成就","先負"]},{"d":7,"t":["仏滅"]},{"d":8,"t":["赤口","新月"]},{"d":9,"t":["万倍","先勝"]},{"d":10,"t":["友引"]},{"d":11,"t":["成人の日","寅","先負"]},{"d":12,"t":["万倍","仏滅"]},{"d":13,"t":["不成就","大安"]},{"d":14,"t":["巳","赤口"]},{"d":15,"t":["先勝"]},{"d":16,"t":["友引"]},{"d":17,"t":["先負","冬の土用入り"]},{"d":18,"t":["仏滅"]},{"d":19,"t":["大安"]},{"d":20,"t":["赤口","大寒"]},{"d":21,"t":["万倍","不成就","先勝"]},{"d":22,"t":["友引","満月"]},{"d":23,"t":["寅","先負"]},{"d":24,"t":["万倍","仏滅"]},{"d":25,"t":["大安"]},{"d":26,"t":["巳","赤口"]},{"d":27,"t":["先勝"]},{"d":28,"t":["友引"]},{"d":29,"t":["不成就","先負"]},{"d":30,"t":["天恩","仏滅"]},{"d":31,"t":["天恩","大安"]}]},{"y":2027,"m":2,"intro":"立春から、暦の上では新しい1年。もう一度、始めていい。","memo":["2/3（水）節分。暦の上での大みそか。","2/4（木）立春。","2/7（日）新月。やめたいことを1つ書く。","2/19（金）雨水。","2/21（日）満月。がんばった自分にありがとう。","2/28（日）天赦日（寅の日と重なる）。自分をゆるす日に。","万倍｜一粒万倍日は 2・8・15・20・27日。ありがとうを1つ書く日に。","休む日｜不成就日は 6・9・17・25日。予定を1つ減らしてOK。"],"point":"寒暖の差が出てくるころ。重ね着で、こまめに調整を。","days":[{"d":1,"t":["天恩","赤口"]},{"d":2,"t":["万倍","天恩","先勝"]},{"d":3,"t":["天恩","友引","節分"]},{"d":4,"t":["寅","先負","立春"]},{"d":5,"t":["仏滅"]},{"d":6,"t":["不成就","大安"]},{"d":7,"t":["巳","先勝","新月"]},{"d":8,"t":["万倍","友引"]},{"d":9,"t":["不成就","先負"]},{"d":10,"t":["仏滅"]},{"d":11,"t":["建国記念の日","大安"]},{"d":12,"t":["赤口"]},{"d":13,"t":["先勝"]},{"d":14,"t":["甲子","天恩","友引"]},{"d":15,"t":["万倍","天恩","先負"]},{"d":16,"t":["寅","天恩","仏滅"]},{"d":17,"t":["天恩","不成就","大安"]},{"d":18,"t":["天恩","赤口"]},{"d":19,"t":["己巳","先勝","雨水"]},{"d":20,"t":["万倍","友引"]},{"d":21,"t":["先負","満月"]},{"d":22,"t":["仏滅"]},{"d":23,"t":["天皇誕生日","大安"]},{"d":24,"t":["赤口"]},{"d":25,"t":["不成就","先勝"]},{"d":26,"t":["友引"]},{"d":27,"t":["万倍","先負"]},{"d":28,"t":["天赦","寅","仏滅"]}]},{"y":2027,"m":3,"intro":"変化の多い月。うまくいかない日があっても、合格です。","memo":["3/6（土）啓蟄。","3/8（月）新月。やめたいことを1つ書く。","3/21（日）春分。","3/22（月）満月。がんばった自分にありがとう。","万倍｜一粒万倍日は 4・7・12・19・24・31日。ありがとうを1つ書く日に。","休む日｜不成就日は 5・9・17・25日。予定を1つ減らしてOK。"],"point":"春の気圧の変化が大きい時期と言われます。予定は少し軽めに。","days":[{"d":1,"t":["天恩","大安"]},{"d":2,"t":["天恩","赤口"]},{"d":3,"t":["巳","天恩","先勝"]},{"d":4,"t":["万倍","天恩","友引"]},{"d":5,"t":["天恩","不成就","先負"]},{"d":6,"t":["仏滅","啓蟄"]},{"d":7,"t":["万倍","大安"]},{"d":8,"t":["友引","新月"]},{"d":9,"t":["不成就","先負"]},{"d":10,"t":["仏滅"]},{"d":11,"t":["大安"]},{"d":12,"t":["万倍","寅","赤口"]},{"d":13,"t":["先勝"]},{"d":14,"t":["友引"]},{"d":15,"t":["巳","先負"]},{"d":16,"t":["仏滅"]},{"d":17,"t":["不成就","大安"]},{"d":18,"t":["赤口"]},{"d":19,"t":["万倍","先勝"]},{"d":20,"t":["友引"]},{"d":21,"t":["春分の日","先負","春分"]},{"d":22,"t":["振替休日","仏滅","満月"]},{"d":23,"t":["大安"]},{"d":24,"t":["万倍","寅","赤口"]},{"d":25,"t":["不成就","先勝"]},{"d":26,"t":["友引"]},{"d":27,"t":["巳","先負"]},{"d":28,"t":["仏滅"]},{"d":29,"t":["大安"]},{"d":30,"t":["赤口"]},{"d":31,"t":["万倍","天恩","先勝"]}]},{"y":2027,"m":4,"intro":"新しい人と会う月。人の機嫌を拾いすぎたら、ひと休み。","memo":["4/5（月）清明。","4/7（水）新月。やめたいことを1つ書く。","4/15（木）一粒万倍日・甲子の日・天恩日が重なる日（大安）。","4/17（土）春の土用入り。約18日間、予定は少し軽めに。","4/20（火）穀雨。","4/21（水）満月。がんばった自分にありがとう。","4/29（木）天赦日（寅の日と重なる）。自分をゆるす日に。","万倍｜一粒万倍日は 5・6・15・18・27・30日。ありがとうを1つ書く日に。","休む日｜不成就日は 2・7・15・23日。予定を1つ減らしてOK。"],"point":"新しい環境の疲れが出やすいころ。夜はスマホを早めに置いて。","days":[{"d":1,"t":["天恩","友引"]},{"d":2,"t":["天恩","不成就","先負"]},{"d":3,"t":["天恩","仏滅"]},{"d":4,"t":["天恩","大安"]},{"d":5,"t":["万倍","寅","赤口","清明"]},{"d":6,"t":["万倍","先勝"]},{"d":7,"t":["不成就","先負","新月"]},{"d":8,"t":["巳","仏滅"]},{"d":9,"t":["大安"]},{"d":10,"t":["赤口"]},{"d":11,"t":["先勝"]},{"d":12,"t":["友引"]},{"d":13,"t":["先負"]},{"d":14,"t":["仏滅"]},{"d":15,"t":["万倍","甲子","天恩","不成就","大安"]},{"d":16,"t":["天恩","赤口"]},{"d":17,"t":["寅","天恩","先勝","春の土用入り"]},{"d":18,"t":["万倍","天恩","友引"]},{"d":19,"t":["天恩","先負"]},{"d":20,"t":["己巳","仏滅","穀雨"]},{"d":21,"t":["大安","満月"]},{"d":22,"t":["赤口"]},{"d":23,"t":["不成就","先勝"]},{"d":24,"t":["友引"]},{"d":25,"t":["先負"]},{"d":26,"t":["仏滅"]},{"d":27,"t":["万倍","大安"]},{"d":28,"t":["赤口"]},{"d":29,"t":["昭和の日","天赦","寅","先勝"]},{"d":30,"t":["万倍","天恩","友引"]}]},{"y":2027,"m":5,"intro":"天赦日がある月。自分のことも、ゆるしてあげよう。","memo":["5/6（木）立夏。","5/6（木）新月。やめたいことを1つ書く。","5/15（土）天赦日。自分をゆるす日に。","5/20（木）満月。がんばった自分にありがとう。","5/21（金）小満。","万倍｜一粒万倍日は 12・13・24・25日。ありがとうを1つ書く日に。","休む日｜不成就日は 1・9・17・25日。予定を1つ減らしてOK。"],"point":"連休明けは、体と心がついてこなくて当たり前。ゆっくり戻せば大丈夫。","days":[{"d":1,"t":["天恩","不成就","先負"]},{"d":2,"t":["巳","天恩","仏滅"]},{"d":3,"t":["憲法記念日","天恩","大安"]},{"d":4,"t":["みどりの日","天恩","赤口"]},{"d":5,"t":["こどもの日","先勝"]},{"d":6,"t":["仏滅","立夏","新月"]},{"d":7,"t":["大安"]},{"d":8,"t":["赤口"]},{"d":9,"t":["不成就","先勝"]},{"d":10,"t":["友引"]},{"d":11,"t":["寅","先負"]},{"d":12,"t":["万倍","仏滅"]},{"d":13,"t":["万倍","大安"]},{"d":14,"t":["巳","赤口"]},{"d":15,"t":["天赦","先勝"]},{"d":16,"t":["友引"]},{"d":17,"t":["不成就","先負"]},{"d":18,"t":["仏滅"]},{"d":19,"t":["大安"]},{"d":20,"t":["赤口","満月"]},{"d":21,"t":["先勝","小満"]},{"d":22,"t":["友引"]},{"d":23,"t":["寅","先負"]},{"d":24,"t":["万倍","仏滅"]},{"d":25,"t":["万倍","不成就","大安"]},{"d":26,"t":["巳","赤口"]},{"d":27,"t":["先勝"]},{"d":28,"t":["友引"]},{"d":29,"t":["先負"]},{"d":30,"t":["天恩","仏滅"]},{"d":31,"t":["天恩","大安"]}]},{"y":2027,"m":6,"intro":"雨の日は、がんばらなくていい日。","memo":["6/5（土）新月。やめたいことを1つ書く。","6/6（日）芒種。","6/19（土）満月。がんばった自分にありがとう。","6/21（月）夏至。","万倍｜一粒万倍日は 5・6・7・8・19・20日。ありがとうを1つ書く日に。","休む日｜不成就日は 2・9・17・25日。予定を1つ減らしてOK。"],"point":"梅雨の時期。天気が崩れる前に、早めの休けいを。","days":[{"d":1,"t":["天恩","赤口"]},{"d":2,"t":["天恩","不成就","先勝"]},{"d":3,"t":["天恩","友引"]},{"d":4,"t":["寅","先負"]},{"d":5,"t":["万倍","大安","新月"]},{"d":6,"t":["万倍","赤口","芒種"]},{"d":7,"t":["万倍","巳","先勝"]},{"d":8,"t":["万倍","友引"]},{"d":9,"t":["不成就","先負"]},{"d":10,"t":["仏滅"]},{"d":11,"t":["大安"]},{"d":12,"t":["赤口"]},{"d":13,"t":["先勝"]},{"d":14,"t":["甲子","天恩","友引"]},{"d":15,"t":["天恩","先負"]},{"d":16,"t":["寅","天恩","仏滅"]},{"d":17,"t":["天恩","不成就","大安"]},{"d":18,"t":["天恩","赤口"]},{"d":19,"t":["万倍","己巳","先勝","満月"]},{"d":20,"t":["万倍","友引"]},{"d":21,"t":["先負","夏至"]},{"d":22,"t":["仏滅"]},{"d":23,"t":["大安"]},{"d":24,"t":["赤口"]},{"d":25,"t":["不成就","先勝"]},{"d":26,"t":["友引"]},{"d":27,"t":["先負"]},{"d":28,"t":["寅","仏滅"]},{"d":29,"t":["天恩","大安"]},{"d":30,"t":["天恩","赤口"]}]},{"y":2027,"m":7,"intro":"1年の折り返し。ここまで来た自分に、ありがとう。","memo":["7/1（木）一粒万倍日・巳の日・天恩日が重なる日。","7/4（日）新月。やめたいことを1つ書く。","7/7（水）小暑。","7/14（水）天赦日（一粒万倍日と重なる）。自分をゆるす日に。","7/19（月）満月。がんばった自分にありがとう。","7/20（火）夏の土用入り。約18日間、予定は少し軽めに。","7/23（金）大暑。","万倍｜一粒万倍日は 1・2・14・17・26・29日。ありがとうを1つ書く日に。","休む日｜不成就日は 3・9・17・25日。予定を1つ減らしてOK。"],"point":"暑さと冷房の差に注意。首元を冷やしすぎないように。","days":[{"d":1,"t":["万倍","巳","天恩","先勝"]},{"d":2,"t":["万倍","天恩","友引"]},{"d":3,"t":["天恩","不成就","先負"]},{"d":4,"t":["赤口","新月"]},{"d":5,"t":["先勝"]},{"d":6,"t":["友引"]},{"d":7,"t":["先負","小暑"]},{"d":8,"t":["仏滅"]},{"d":9,"t":["不成就","大安"]},{"d":10,"t":["寅","赤口"]},{"d":11,"t":["先勝"]},{"d":12,"t":["友引"]},{"d":13,"t":["巳","先負"]},{"d":14,"t":["天赦","万倍","仏滅"]},{"d":15,"t":["大安"]},{"d":16,"t":["赤口"]},{"d":17,"t":["万倍","不成就","先勝"]},{"d":18,"t":["友引"]},{"d":19,"t":["海の日","先負","満月"]},{"d":20,"t":["仏滅","夏の土用入り"]},{"d":21,"t":["大安"]},{"d":22,"t":["寅","赤口"]},{"d":23,"t":["先勝","大暑"]},{"d":24,"t":["友引"]},{"d":25,"t":["巳","不成就","先負"]},{"d":26,"t":["万倍","仏滅"]},{"d":27,"t":["大安"]},{"d":28,"t":["赤口"]},{"d":29,"t":["万倍","天恩","先勝"]},{"d":30,"t":["天恩","友引"]},{"d":31,"t":["天恩","先負"]}]},{"y":2027,"m":8,"intro":"休むことも、大事な予定のひとつ。","memo":["8/2（月）新月。やめたいことを1つ書く。","8/8（日）立秋。","8/13（金）一粒万倍日・甲子の日・天恩日が重なる日。","8/17（火）満月。がんばった自分にありがとう。","8/23（月）処暑。","万倍｜一粒万倍日は 7・13・20・25日。ありがとうを1つ書く日に。","休む日｜不成就日は 4・12・20・28日。予定を1つ減らしてOK。"],"point":"暑さが続く月。水分と、昼のひと休みを忘れずに。","days":[{"d":1,"t":["天恩","仏滅"]},{"d":2,"t":["天恩","先勝","新月"]},{"d":3,"t":["寅","友引"]},{"d":4,"t":["不成就","先負"]},{"d":5,"t":["仏滅"]},{"d":6,"t":["巳","大安"]},{"d":7,"t":["万倍","赤口"]},{"d":8,"t":["先勝","立秋"]},{"d":9,"t":["友引"]},{"d":10,"t":["先負"]},{"d":11,"t":["山の日","仏滅"]},{"d":12,"t":["不成就","大安"]},{"d":13,"t":["万倍","甲子","天恩","赤口"]},{"d":14,"t":["天恩","先勝"]},{"d":15,"t":["寅","天恩","友引"]},{"d":16,"t":["天恩","先負"]},{"d":17,"t":["天恩","仏滅","満月"]},{"d":18,"t":["己巳","大安"]},{"d":19,"t":["赤口"]},{"d":20,"t":["万倍","不成就","先勝"]},{"d":21,"t":["友引"]},{"d":22,"t":["先負"]},{"d":23,"t":["仏滅","処暑"]},{"d":24,"t":["大安"]},{"d":25,"t":["万倍","赤口"]},{"d":26,"t":["先勝"]},{"d":27,"t":["寅","友引"]},{"d":28,"t":["天恩","不成就","先負"]},{"d":29,"t":["天恩","仏滅"]},{"d":30,"t":["巳","天恩","大安"]},{"d":31,"t":["天恩","赤口"]}]},{"y":2027,"m":9,"intro":"天赦日と一粒万倍日が重なる日がある月。小さく1歩を。","memo":["9/1（水）新月。やめたいことを1つ書く。","9/8（水）白露。","9/16（木）満月。がんばった自分にありがとう。","9/23（木）秋分。","9/26（日）天赦日（一粒万倍日・不成就日と重なる）。自分をゆるす日に。","9/30（木）新月。やめたいことを1つ書く。","万倍｜一粒万倍日は 1・6・9・14・21・26日。ありがとうを1つ書く日に。","休む日｜不成就日は 2・10・18・26・30日。予定を1つ減らしてOK。"],"point":"夏の疲れが出やすいころ。台風の時期は、無理な外出をひかえて。","days":[{"d":1,"t":["万倍","天恩","友引","新月"]},{"d":2,"t":["不成就","先負"]},{"d":3,"t":["仏滅"]},{"d":4,"t":["大安"]},{"d":5,"t":["赤口"]},{"d":6,"t":["万倍","先勝"]},{"d":7,"t":["友引"]},{"d":8,"t":["寅","先負","白露"]},{"d":9,"t":["万倍","仏滅"]},{"d":10,"t":["不成就","大安"]},{"d":11,"t":["巳","赤口"]},{"d":12,"t":["先勝"]},{"d":13,"t":["友引"]},{"d":14,"t":["万倍","先負"]},{"d":15,"t":["仏滅"]},{"d":16,"t":["大安","満月"]},{"d":17,"t":["赤口"]},{"d":18,"t":["不成就","先勝"]},{"d":19,"t":["友引"]},{"d":20,"t":["敬老の日","寅","先負"]},{"d":21,"t":["万倍","仏滅"]},{"d":22,"t":["大安"]},{"d":23,"t":["秋分の日","巳","赤口","秋分"]},{"d":24,"t":["先勝"]},{"d":25,"t":["友引"]},{"d":26,"t":["天赦","万倍","不成就","先負"]},{"d":27,"t":["天恩","仏滅"]},{"d":28,"t":["天恩","大安"]},{"d":29,"t":["天恩","赤口"]},{"d":30,"t":["天恩","不成就","先負","新月"]}]},{"y":2027,"m":10,"intro":"季節の変わり目。体の声を、いつもより聞いてあげる月。","memo":["10/8（金）寒露。","10/15（金）満月。がんばった自分にありがとう。","10/21（木）秋の土用入り。約18日間、予定は少し軽めに。","10/24（日）霜降。","10/29（金）新月。やめたいことを1つ書く。","万倍｜一粒万倍日は 3・8・9・18・21・30日。ありがとうを1つ書く日に。","休む日｜不成就日は 8・16・24日。予定を1つ減らしてOK。"],"point":"秋の土用。朝晩の冷えに、羽織るものを1枚。","days":[{"d":1,"t":["天恩","仏滅"]},{"d":2,"t":["寅","大安"]},{"d":3,"t":["万倍","赤口"]},{"d":4,"t":["先勝"]},{"d":5,"t":["巳","友引"]},{"d":6,"t":["先負"]},{"d":7,"t":["仏滅"]},{"d":8,"t":["万倍","不成就","大安","寒露"]},{"d":9,"t":["万倍","赤口"]},{"d":10,"t":["先勝"]},{"d":11,"t":["スポーツの日","友引"]},{"d":12,"t":["甲子","天恩","先負"]},{"d":13,"t":["天恩","仏滅"]},{"d":14,"t":["寅","天恩","大安"]},{"d":15,"t":["天恩","赤口","満月"]},{"d":16,"t":["天恩","不成就","先勝"]},{"d":17,"t":["己巳","友引"]},{"d":18,"t":["万倍","先負"]},{"d":19,"t":["仏滅"]},{"d":20,"t":["大安"]},{"d":21,"t":["万倍","赤口","秋の土用入り"]},{"d":22,"t":["先勝"]},{"d":23,"t":["友引"]},{"d":24,"t":["不成就","先負","霜降"]},{"d":25,"t":["仏滅"]},{"d":26,"t":["寅","大安"]},{"d":27,"t":["天恩","赤口"]},{"d":28,"t":["天恩","先勝"]},{"d":29,"t":["巳","天恩","仏滅","新月"]},{"d":30,"t":["万倍","天恩","大安"]},{"d":31,"t":["天恩","赤口"]}]},{"y":2027,"m":11,"intro":"勤労感謝の日の月。働いてくれた体にも、ありがとう。","memo":["11/8（月）立冬。","11/14（日）満月。がんばった自分にありがとう。","11/22（月）小雪。","11/28（日）新月。やめたいことを1つ書く。","万倍｜一粒万倍日は 2・14・15・26・27日。ありがとうを1つ書く日に。","休む日｜不成就日は 1・9・17・25日。予定を1つ減らしてOK。"],"point":"日が短くなる季節。朝の光を浴びる時間をつくって。","days":[{"d":1,"t":["不成就","先勝"]},{"d":2,"t":["万倍","友引"]},{"d":3,"t":["文化の日","先負"]},{"d":4,"t":["仏滅"]},{"d":5,"t":["大安"]},{"d":6,"t":["赤口"]},{"d":7,"t":["寅","先勝"]},{"d":8,"t":["友引","立冬"]},{"d":9,"t":["不成就","先負"]},{"d":10,"t":["巳","仏滅"]},{"d":11,"t":["大安"]},{"d":12,"t":["赤口"]},{"d":13,"t":["先勝"]},{"d":14,"t":["万倍","友引","満月"]},{"d":15,"t":["万倍","先負"]},{"d":16,"t":["仏滅"]},{"d":17,"t":["不成就","大安"]},{"d":18,"t":["赤口"]},{"d":19,"t":["寅","先勝"]},{"d":20,"t":["友引"]},{"d":21,"t":["先負"]},{"d":22,"t":["巳","仏滅","小雪"]},{"d":23,"t":["勤労感謝の日","大安"]},{"d":24,"t":["赤口"]},{"d":25,"t":["不成就","先勝"]},{"d":26,"t":["万倍","天恩","友引"]},{"d":27,"t":["万倍","天恩","先負"]},{"d":28,"t":["天恩","大安","新月"]},{"d":29,"t":["天恩","赤口"]},{"d":30,"t":["天恩","先勝"]}]},{"y":2027,"m":12,"intro":"1年おつかれさま。いちばんの吉日・天赦日で締めくくる月。","memo":["12/7（火）大雪。","12/11（土）天赦日（一粒万倍日・甲子の日・天恩日と重なる）。自分をゆるす日に。","12/14（火）満月。がんばった自分にありがとう。","12/22（水）冬至。","12/28（火）新月。やめたいことを1つ書く。","万倍｜一粒万倍日は 10・11・22・23日。ありがとうを1つ書く日に。","休む日｜不成就日は 2・10・18・26日。予定を1つ減らしてOK。"],"point":"忙しい月こそ、予定を1つ減らす勇気を。","days":[{"d":1,"t":["寅","友引"]},{"d":2,"t":["不成就","先負"]},{"d":3,"t":["仏滅"]},{"d":4,"t":["巳","大安"]},{"d":5,"t":["赤口"]},{"d":6,"t":["先勝"]},{"d":7,"t":["友引","大雪"]},{"d":8,"t":["先負"]},{"d":9,"t":["仏滅"]},{"d":10,"t":["万倍","不成就","大安"]},{"d":11,"t":["天赦","万倍","甲子","天恩","赤口"]},{"d":12,"t":["天恩","先勝"]},{"d":13,"t":["寅","天恩","友引"]},{"d":14,"t":["天恩","先負","満月"]},{"d":15,"t":["天恩","仏滅"]},{"d":16,"t":["己巳","大安"]},{"d":17,"t":["赤口"]},{"d":18,"t":["不成就","先勝"]},{"d":19,"t":["友引"]},{"d":20,"t":["先負"]},{"d":21,"t":["仏滅"]},{"d":22,"t":["万倍","大安","冬至"]},{"d":23,"t":["万倍","赤口"]},{"d":24,"t":["先勝"]},{"d":25,"t":["寅","友引"]},{"d":26,"t":["天恩","不成就","先負"]},{"d":27,"t":["天恩","仏滅"]},{"d":28,"t":["巳","天恩","赤口","新月"]},{"d":29,"t":["天恩","先勝"]},{"d":30,"t":["天恩","友引"]},{"d":31,"t":["先負"]}]}];
+const WD = ['日','月','火','水','木','金','土'];
+const RK = ['大安','友引','先勝','先負','赤口','仏滅'];
+const KOYOMI = ['天赦','万倍','天恩','寅','巳','己巳','甲子','不成就','新月','満月'];
+const FULL = {'天赦':'天赦日','万倍':'一粒万倍日','天恩':'天恩日','寅':'寅の日','巳':'巳の日','己巳':'己巳の日','甲子':'甲子の日','不成就':'不成就日','新月':'新月','満月':'満月'};
+const HOL = ['元日','成人の日','建国記念の日','天皇誕生日','春分の日','昭和の日','憲法記念日','みどりの日','こどもの日','海の日','山の日','敬老の日','秋分の日','スポーツの日','文化の日','勤労感謝の日','振替休日'];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function split(tags){
+  const o = {k:[], rk:'', sk:[], hol:[]};
+  for (const t of tags){
+    if (KOYOMI.includes(t)) o.k.push(t);
+    else if (RK.includes(t)) o.rk = t;
+    else if (HOL.includes(t)) o.hol.push(t);
+    else o.sk.push(t);
+  }
+  o.k.sort((a,b)=>KOYOMI.indexOf(a)-KOYOMI.indexOf(b));
+  return o;
+}
+const chip = (t, full) => `<span class="tg t-${t}">${full ? FULL[t] : t}</span>`;
+
+// 今日(日本時間)
+const nowJ = new Date(Date.now() + (new Date().getTimezoneOffset() + 540) * 60000);
+const today = {y:nowJ.getFullYear(), m:nowJ.getMonth()+1, d:nowJ.getDate()};
+
+let idx = MONTHS.findIndex(mo => mo.y === today.y && mo.m === today.m);
+if (idx < 0) idx = 0;
+try { const h = location.hash.match(/^#m-(\d{4})-(\d{1,2})$/); if (h){ const j = MONTHS.findIndex(mo=>mo.y==h[1]&&mo.m==h[2]); if (j>=0) idx=j; } } catch(e){}
+
+const store = {
+  get(k){ try { return localStorage.getItem(k) || ''; } catch(e){ return ''; } },
+  set(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+};
+const thanksKey = mo => `koyomi-thanks-${mo.y}-${mo.m}`;
+
+function renderChips(){
+  const el = document.getElementById('chips');
+  el.innerHTML = MONTHS.map((mo,i) => `<button type="button" data-i="${i}" aria-pressed="${i===idx}">${mo.m===1||i===0?mo.y+'年':''}${mo.m}月</button>`).join('');
+  el.querySelectorAll('button').forEach(b => b.onclick = () => go(+b.dataset.i));
+  const cur = el.querySelector('[aria-pressed=true]');
+  if (cur) cur.scrollIntoView({block:'nearest', inline:'center'});
+}
+
+function renderMonth(){
+  const mo = MONTHS[idx];
+  const first = new Date(mo.y, mo.m-1, 1).getDay();
+  let grid = WD.map((w,i)=>`<div class="wd ${i===0?'sun':i===6?'sat':''}">${w}</div>`).join('');
+  for (let i=0;i<first;i++) grid += '<div class="cell empty"></div>';
+  let list = '';
+  for (const day of mo.days){
+    const wd = (first + day.d - 1) % 7;
+    const o = split(day.t);
+    const cls = [wd===0?'sun':'', wd===6?'sat':'', o.hol.length?'hol':'', o.k.includes('天赦')?'tensha':'',
+      (mo.y===today.y&&mo.m===today.m&&day.d===today.d)?'today':''].join(' ');
+    const rk = o.rk ? `<span class="rk ${o.rk==='大安'?'taian':''}">${o.rk}</span>` : '';
+    const extra = o.hol.map(h=>`<div class="hol">${esc(h)}</div>`).join('') + o.sk.map(s=>`<div class="sk">${esc(s)}</div>`).join('');
+    grid += `<div class="cell ${cls}"><div class="top"><span class="dn">${day.d}</span>${rk}</div>
+      <div>${o.k.map(t=>chip(t,false)).join('')}</div><div class="bottom">${extra}</div></div>`;
+    list += `<div class="row ${cls}"><div class="date"><b>${day.d}</b><span>${WD[wd]}曜</span></div>
+      <div class="body">${rk ? `<span class="name">${rk}</span>` : ''}${o.hol.map(h=>`<span class="hol name">${esc(h)}</span>`).join('')}${o.sk.map(s=>`<span class="sk name">${esc(s)}</span>`).join('')}
+      <div>${o.k.map(t=>chip(t,true)).join('')}</div></div></div>`;
+  }
+  const memo = mo.memo.map(x => {
+    const p = x.split('｜');
+    return p.length > 1 ? `<li><b>${esc(p[0])}</b>　${esc(p[1])}</li>` : `<li>${esc(x)}</li>`;
+  }).join('');
+  const key = thanksKey(mo);
+  document.getElementById('month').innerHTML = `
+    <div class="mhead"><span class="big">${mo.m}<small>月</small></span><span class="yr">${mo.y}年</span><span class="intro">${esc(mo.intro)}</span></div>
+    <div class="grid">${grid}</div>
+    <div class="list">${list}</div>
+    <div class="legend">${KOYOMI.map(t=>`<span>${chip(t,false)} ${FULL[t]}</span>`).join('')}</div>
+    <div class="two" style="margin-top:12px">
+      <div class="memo"><h3 style="color:var(--blue)">今月の暦メモ</h3><ul>${memo}</ul></div>
+      <div><h3 style="color:var(--coral)">今月のいたわりポイント</h3><p>${esc(mo.point)}</p>
+        <h3 style="color:var(--coral); margin-top:10px"><label for="thanks">今月のありがとう</label></h3>
+        <textarea id="thanks" placeholder="今月のありがとうを、1つ書いてみましょう">${esc(store.get(key))}</textarea></div>
+    </div>`;
+  const ta = document.getElementById('thanks');
+  ta.addEventListener('input', () => { store.set(key, ta.value); renderAll(); });
+  document.getElementById('prev').disabled = idx === 0;
+  document.getElementById('next').disabled = idx === MONTHS.length - 1;
+}
+
+function renderAll(){
+  document.getElementById('allthanks').innerHTML = '<table>' + MONTHS.map(mo => {
+    const v = store.get(thanksKey(mo));
+    return `<tr><th style="white-space:nowrap">${mo.y}年${mo.m}月</th><td>${v ? esc(v).replace(/\n/g,'<br>') : '<span class="small">（まだ書いていません）</span>'}</td></tr>`;
+  }).join('') + '</table>';
+}
+
+function go(i){
+  idx = Math.max(0, Math.min(MONTHS.length-1, i));
+  renderChips(); renderMonth();
+  try { history.replaceState(null, '', `#m-${MONTHS[idx].y}-${MONTHS[idx].m}`); } catch(e){}
+}
+document.getElementById('prev').onclick = () => go(idx-1);
+document.getElementById('next').onclick = () => go(idx+1);
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'TEXTAREA') return;
+  if (e.key === 'ArrowLeft') go(idx-1);
+  if (e.key === 'ArrowRight') go(idx+1);
+});
+
+// 暦の見かた(説明)
+const K1 = [
+ ['天赦','天赦日（てんしゃにち）','暦の上で「いちばんの吉日」と言われる日。天がすべてをゆるす日、とされています。年に5〜6回だけ。','新しいことを始めたい人は、この日に小さく1歩。何もしない人は、自分のことも「ゆるす日」にしてみてください。'],
+ ['万倍','一粒万倍日（いちりゅうまんばいび）','一粒のもみが、万倍の稲穂になる日。始めたことが大きく育つ、と言われます。','願いごとより先に、「ありがとう」を1つ書く。小さな感謝の種まきの日に。'],
+ ['天恩','天恩日（てんおんにち）','天の恵み（恩）を受けられる日。5日続けてやってくることが多い吉日です。','お世話になっている人に、「ありがとう」を言葉で伝えてみる日に。'],
+ ['寅','寅の日（とらのひ）','トラは「千里行って千里帰る」と言われ、出したものが戻ってくる日とされます。12日に1回。','人にやさしくしたこと、出したものは、めぐって戻ってくる。そう思って、ひとつ親切を。'],
+ ['巳','巳の日（みのひ）','ヘビは弁財天のお使いとされ、お金や芸ごとの縁起がいい日と言われます。12日に1回。','お財布やかばんの中を整える日に。いらないレシートを出すだけでも、気持ちがすっきりします。'],
+ ['己巳','己巳の日（つちのとみのひ）','巳の日の中でも特別な日。60日に1回めぐってきます。','好きなことや得意なことに、少しだけ時間を使ってみる日に。'],
+ ['甲子','甲子の日（きのえねのひ）','干支の60のはじまりの日。物事を始めるのに良い日と言われます。60日に1回。','「今日からひとつだけ」を決める日。続かなくても、また次の甲子の日に始めればいい。'],
+ ['不成就','不成就日（ふじょうじゅび）','何をしても成就しにくい、と言われる日。8日に1回ほどあります。','「決める日」ではなく「休む日」。予定をつめこまず、自分をいたわる合図にしてください。']
+];
+const K3 = [
+ ['','二十四節気（にじゅうしせっき）','1年を24に分けた季節の目じるし。「立春」「夏至」など、太陽の動きで決まります。','節気の日は、窓をあけて空気を入れかえる。季節が変わったことを、体に教えてあげる日に。'],
+ ['','土用（どよう）','立春・立夏・立秋・立冬の前の約18日間。季節の変わり目で、昔から体をいたわる期間とされています。','予定をつめこみすぎない18日間に。頭が重い日は、無理をしなくて大丈夫です。'],
+ ['新月','新月（しんげつ）','月が見えなくなる日。ここから月が満ちていくので、「はじまり」の日と言われます。','手帳に「やめたいこと」を1つ書く。始めるより、手放すほうがラクな日もあります。'],
+ ['満月','満月（まんげつ）','月がまるく満ちる日。昔から、気持ちがゆれやすい日とも言われます。','ここまでがんばった自分に「ありがとう」。早めに寝る日にしてもいい。']
+];
+const kwHTML = arr => arr.map(([t,name,desc,one]) => `<div class="card"><h3>${t?chip(t,false)+' ':''}${name}</h3><p>${desc}</p><div class="one"><b>ワンポイント！</b> ${one}</div></div>`).join('');
+document.getElementById('kw1').innerHTML = kwHTML(K1);
+document.getElementById('kw3').innerHTML = kwHTML(K3);
+
+// 最強の日
+const BEST = [
+ [2026,12,16,['天赦','万倍','甲子','天恩'],'赤口',''],
+ [2027,2,28,['天赦','寅'],'仏滅',''],
+ [2027,4,15,['万倍','甲子','天恩'],'大安','不成就日とも重なる'],
+ [2027,4,29,['天赦','寅'],'先勝',''],
+ [2027,5,15,['天赦'],'先勝',''],
+ [2027,7,1,['万倍','巳','天恩'],'先勝',''],
+ [2027,7,14,['天赦','万倍'],'仏滅',''],
+ [2027,8,13,['万倍','甲子','天恩'],'赤口',''],
+ [2027,9,26,['天赦','万倍'],'先負','不成就日とも重なる'],
+ [2027,12,11,['天赦','万倍','甲子','天恩'],'赤口','']
+];
+document.getElementById('best').innerHTML = BEST.map(([y,m,d,t,rk,n]) => {
+  const w = WD[new Date(y,m-1,d).getDay()];
+  return `<tr><th style="white-space:nowrap"><a href="#calendar" data-y="${y}" data-m="${m}">${y}年 ${m}/${d}（${w}）</a></th><td>${t.map(x=>chip(x,true)).join('')} <span class="rk">${rk}</span>${n?`<div class="small">※ ${n}</div>`:''}</td></tr>`;
+}).join('');
+document.querySelectorAll('#best a').forEach(a => a.addEventListener('click', () => {
+  const j = MONTHS.findIndex(mo => mo.y == a.dataset.y && mo.m == a.dataset.m);
+  if (j >= 0) setTimeout(() => go(j), 0);
+}));
+
+renderChips(); renderMonth(); renderAll();
+</script>
+</body>
+</html>
